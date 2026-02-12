@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveOS v2.0 :: Kernel Boot</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body id="main-body text-dim">
+
+    <div class="glitch-overlay"></div>
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Cinematic Boot Screen -->
+    <div id="boot-loader">
+        <div id="boot-logs"></div>
+        <button id="start-btn" class="btn hidden"
+            style="margin: 20px auto; display: block; width: fit-content;">Initialize LoveOS v2.0 🚀</button>
+    </div>
+
+    <!-- Main Terminal OS -->
+    <div class="love-os-window hidden" id="app-window">
+        <div class="window-header">
+            <div class="controls">
+                <div class="dot red" id="close-btn"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+            </div>
+            <div class="window-title">LoveOS_v2.0 :: prashant@love-kernel --zsh</div>
+        </div>
+
+        <div class="window-body" id="app-content">
+            <!-- Navigation -->
+            <nav class="app-nav">
+                <a href="#" class="nav-item active" onclick="showSection('dashboard', event)">Home</a>
+                <a href="#" class="nav-item" onclick="showSection('mood-section', event)">Mood</a>
+                <a href="#" class="nav-item" onclick="showSection('tune-layer', event)">Chat</a>
+                <a href="#" class="nav-item" onclick="showSection('memories-layer', event)">Memories</a>
+                <a href="#" class="nav-item" onclick="showSection('proposal-layer', event)">Heart</a>
+            </nav>
+
+            <!-- Dashboard -->
+            <div id="dashboard" class="content-section">
+                <h1>Welcome, Babes. ❤️</h1>
+                <p><span class="prompt">>>></span> status: 100% ONLINE | uptime: FOREVER</p>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <p class="stat-label">Relationship Status</p>
+                        <p class="stat-value keyword">Happier Than Ever</p>
+                    </div>
+                    <div class="card">
+                        <p class="stat-label">Heart Connection</p>
+                        <p class="stat-value" style="color: var(--neon-cyan);">Synced & Secure ❤️</p>
+                    </div>
+                </div>
+
+                <div class="terminal-controls" style="margin-top: 40px;">
+                    <p id="dynamic-log"><span class="prompt">prashant@loveOS:~$</span> welcome_to_my_heart()...</p>
+                    <div class="btn-group" style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <button class="btn" id="btn-infer">Surprise Me ✨</button>
+                        <button class="btn" id="btn-mood">Mood Repair 🩹</button>
+                        <button class="btn" id="btn-tune">Share Your Heart 🌸</button>
+                        <button class="btn" id="btn-deploy">Special Question 🚀</button>
+                        <button class="btn" id="btn-stop-music" style="border-color: #ff2d55; color: #ff2d55;">Stop
+                            Music 🔇</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mood Repair Section -->
+            <div id="mood-section" class="content-section hidden">
+                <div id="mood-story-container" style="text-align: center; position: relative;">
+                    <div id="action-layer" style="position: absolute; width: 100%; top: -30px; font-size: 2rem;"></div>
+                    <div id="char-display"
+                        style="font-size: 5rem; margin-bottom: 20px; display: flex; justify-content: center; align-items: center; gap: 20px;">
+                        <span id="girl-char" style="display: inline-block;">🙎‍♀️</span>
+                        <span id="boy-char" style="display: inline-block;">🙇‍♂️</span>
+                    </div>
+                    <p id="story-text" style="font-size: 1.2rem; margin-bottom: 30px;">She seems a bit annoyed... What
+                        should the boy do?</p>
+
+                    <div class="btn-group" id="action-btns" style="justify-content: center;">
+                        <button class="btn" onclick="takeAction('song')">Sing a Song 🎵</button>
+                        <button class="btn" onclick="takeAction('shayari')">Recite Shayari 🌹</button>
+                        <button class="btn" onclick="takeAction('kiss')">Kiss Forehead 💋</button>
+                    </div>
+
+                    <div id="repair-success" class="hidden" style="margin-top: 30px;">
+                        <p class="keyword">She looks so happy now! ❤️</p>
+                        <button class="btn" style="margin-top: 15px;" onclick="showSection('dashboard')">Continue
+                            ❤️</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fine Tune Layer -->
+            <div id="tune-layer" class="content-section hidden">
+                <h2>Sweet Conversations</h2>
+                <p><span class="prompt">>>></span> Opening current_thoughts.txt...</p>
+                <div class="form-container">
+                    <p id="q-text" class="prompt" style="font-size: 1.2rem; margin: 30px 0;"></p>
+                    <textarea id="a-input" class="ml-input" placeholder="Tell me something sweet..."></textarea>
+                    <p id="tease-log" class="keyword" style="min-height: 2em;"></p>
+                    <button class="btn" id="next-para-btn">Share with Me</button>
+                </div>
+            </div>
+
+            <!-- Memories Layer -->
+            <div id="memories-layer" class="content-section hidden">
+                <h2>Our Shared Memories</h2>
+                <p><span class="prompt">>>></span> Fetching shared_data.json...</p>
+                <div id="memories-container" style="margin-top: 30px;">
+                    <!-- JS will populate -->
+                </div>
+            </div>
+
+            <!-- Proposal Layer -->
+            <div id="proposal-layer" class="content-section hidden">
+                <h1 style="font-size: 3.5rem;">I Have a Question...</h1>
+                <p><span class="prompt">>>></span> Searching for the right words...</p>
+                <p id="shayari-text"
+                    style="font-style: italic; margin: 40px 0; font-size: 1.2rem; line-height: 1.8; color: #ffd1dc;">
+                </p>
+                <h2 style="margin-bottom: 50px;">Will you go on a date with me?</h2>
+                <div class="btn-group" style="justify-content: center;">
+                    <button class="btn" id="yes-btn" style="font-size: 1.5rem; padding: 20px 40px;">YES! 💖</button>
+                    <button class="btn" id="no-btn" style="border-color: #555; color: #555;">NO 😏</button>
+                </div>
+            </div>
+
+            <!-- Global Success -->
+            <div id="success-layer" class="content-section hidden success-view">
+                <div class="success-msg">YAY! ❤️</div>
+                <div class="glitch-text" style="font-size: 1.5rem; color: var(--term-green);">HAPPILY EVER AFTER = TRUE
+                </div>
+                <div class="terminal-stats"
+                    style="background: rgba(0,0,0,0.4); padding: 30px; border-radius: 12px; margin: 40px auto; max-width: 500px; text-align: left;">
+                    <code>Status: Most Happy</code><br>
+                    <code>Mood: Romantic & Playful</code><br>
+                    <code>Final Response: I'll always be there for you.</code>
+                </div>
+                <p class="keyword">Playing: Kithe Reh Gaya... 🎵</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Engine -->
+    <audio id="music-standard" loop preload="none">
+        <!-- src removed as per user request -->
+    </audio>
+    <audio id="music-sing" preload="auto">
+        <source src="/static/audio/tera_hone_laga_hoon.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="music-premium" loop preload="auto">
+        <source src="/static/audio/kithe_reh_gaya.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="/static/js/script.js"></script>
+</body>
+
+</html>
